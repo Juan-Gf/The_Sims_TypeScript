@@ -25,21 +25,21 @@ export class Sim {
         this._higiene
         this._dinheiro
         this._vivo = true
-        this._diasSobrevivido = 0
+        this._diasSobrevivido = 1
         this._motivoMorte = "" 
 
     }
 
     public mostraStatus(): void {
         
-        console.log("****** Status %s ******", this._nome)
-        console.log("** Profissao - %s **",this._profissao)
+        console.log("\n****** Status %s ******", this._nome)
+        console.log("** Profissão - %s **",this._profissao)
         
-        console.log("\nFome: " + this._fome)
-        console.log("Energia: " + this._energia)
-        console.log("Lazer: " + this._lazer)
-        console.log("Higiene: " + this._higiene)
-        console.log("Dinheiro: " + this._dinheiro)
+        console.log("\n🍴 Fome: " + this._fome)
+        console.log("🔋 Energia: " + this._energia)
+        console.log("😃 Lazer: " + this._lazer)
+        console.log("🛀 Higiene: " + this._higiene)
+        console.log("💵 Dinheiro: " + this._dinheiro)
 
     }
 
@@ -126,46 +126,69 @@ export class Sim {
     }
 
     public comer(sim: Sim): void {
-        console.log("\n%s está comendo ...",sim.nome)
+        console.log("\n%s está comendo ...\n",sim.nome)
         sim.fome = Math.min(100,sim.fome + 40)
+        console.log(colors.fg.greenstrong,"🍴 +40",colors.reset)
+        console.log(colors.fg.redstrong,"🔋 -10",colors.reset)
+        console.log(colors.fg.redstrong,"🛀 -15",colors.reset)
         sim.energia -= 10
         sim.higiene -= 15
     }
 
     public dormir(sim: Sim): void {
-        console.log("\n%s está dormindo ...",sim.nome)
+        console.log("\n%s está dormindo ...\n",sim.nome)
         sim.energia = Math.min(100,sim.energia + 40)
+        console.log(colors.fg.greenstrong,"🔋 +40",colors.reset)
+        console.log(colors.fg.redstrong,"🍴 -15",colors.reset)
+        console.log(colors.fg.redstrong,"🛀 -20",colors.reset)
         sim.fome -= 15
         sim.higiene -= 20
     }
 
     public assistirTv (sim: Sim): void {
-        console.log("\n%s está assistindo TV ...", sim.nome)
+        console.log("\n%s está assistindo TV ...\n", sim.nome)
         sim.lazer = Math.min(100, sim.lazer + 40)
+        console.log(colors.fg.greenstrong,"😃 +40",colors.reset)
+        console.log(colors.fg.redstrong,"🍴 -15",colors.reset)
+        console.log(colors.fg.redstrong,"🔋 -5",colors.reset)
         sim.fome -= 15
         sim.energia -= 5
     }
 
     public trabalhar (sim: Sim): void {
-        console.log("\n%s está trabalhando - %s ...", sim.nome, sim.profissao)
-        sim.dinheiro = Math.min(100, sim.dinheiro + 50)
+        console.log("\n%s está trabalhando - %s ...\n", sim.nome, sim.profissao)
+        sim.dinheiro += 50
+        console.log(colors.fg.greenstrong,"💵 +50",colors.reset)
+        console.log(colors.fg.redstrong,"🍴 -25",colors.reset)
+        console.log(colors.fg.redstrong,"🔋 -40",colors.reset)
+        console.log(colors.fg.redstrong,"😃 -10",colors.reset)
+        console.log(colors.fg.redstrong,"🛀 -20",colors.reset)
         sim.fome -= 25
         sim.energia -= 40
-        sim.higiene -= 20
         sim.lazer -= 10
+        sim.higiene -= 20
+       
     }
 
     public tomarBanho(sim: Sim): void{
-        console.log("\n%s está tomando banho...", sim.nome)
+        console.log("\n%s está tomando banho ...\n", sim.nome)
         sim.higiene = Math.min(100, sim.higiene + 40)
-        sim.lazer -= 10
+        console.log(colors.fg.greenstrong,"🛀 +40",colors.reset)
+        console.log(colors.fg.redstrong,"🔋 -10",colors.reset)
+        console.log(colors.fg.redstrong,"😃 -10",colors.reset)
         sim.energia -= 10
+        sim.lazer -= 10
+        
     }
 
     public passarTempo(sim: Sim){
 
         console.log("\n***********************************\n")
-        console.log("...Passando o tempo...")
+        console.log("*** Passando o tempo ***\n")
+        console.log(colors.fg.redstrong,"🍴 -20",colors.reset)
+        console.log(colors.fg.redstrong,"🔋 -20",colors.reset)
+        console.log(colors.fg.redstrong,"😃 -20",colors.reset)
+        console.log(colors.fg.redstrong,"🛀 -20",colors.reset)
         console.log("\n***********************************\n")
 
         sim.fome -= 20
@@ -176,23 +199,27 @@ export class Sim {
     }
 
     public testaVivo(sim: Sim): boolean{
-        if(sim.fome < 0){
-            sim.motivoMorte = "Morreu de Fome .. 💀"
+        if(sim.fome <= 0){
+            sim.motivoMorte = "Morreu de Fome ... 💀"
+            sim.fome = 0
             sim.vivo = false
             return false
         }
-        else if(sim.energia < 0 ){
-            sim.motivoMorte = "Morreu de Cansaço .. 💀"
+        else if(sim.energia <= 0 ){
+            sim.motivoMorte = "Morreu de Cansaço ... 💀"
+            sim.energia = 0
             sim.vivo = false
             return false
         }
-        else if(sim.higiene < 0){
-            sim.motivoMorte = "Morreu por falta de banho .. 💀"
+        else if(sim.higiene <= 0){
+            sim.motivoMorte = "Morreu por falta de banho ... 💀"
+            sim.higiene = 0
             sim.vivo = false
             return false
         }
-        else if(sim.lazer < 0){
-            sim.motivoMorte = "Morreu por falta de diversão .. 💀"
+        else if(sim.lazer <= 0){
+            sim.motivoMorte = "Morreu por falta de diversão ... 💀"
+            sim.lazer = 0
             sim.vivo = false
             return false
         }

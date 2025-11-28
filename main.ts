@@ -22,7 +22,16 @@ export function main(){
 
     menu.OpcoesJogo(sim)
 
+    sobre()
+   
+}
 
+function sobre(): void {
+    console.log("\n*****************************************************\n")
+    console.log("Obrigado por jogar!!\n")
+    console.log("Projeto Desenvolvido por: Juan Gustavo")
+    console.log("github.com/Juan-Gf/The_Sims_TypeScript")
+    console.log("\n*****************************************************")
 
 }
 

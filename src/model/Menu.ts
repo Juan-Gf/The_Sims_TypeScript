@@ -1,20 +1,21 @@
 import input = require("readline-sync")
 import { Sim } from "./Sim"
 import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net"
+import { colors } from "../util/colors"
 
 export class Menu {
 
     public MenuProfissao (sim: Sim): void {
         let opcao: number
         let prof: string 
-
-        console.log("Escolha a Profissão de "+sim.nome)
+        console.clear()
+        console.log("\nEscolha a Profissão de "+sim.nome)
         console.log("\n***********************************")
-        console.log("   1 - Fotografo ")
-        console.log("   2 - Médico ")
-        console.log("   3 - Advogado ")
-        console.log("   4 - Jardineiro ")
-        console.log("***********************************")
+        console.log("   1 -  📸  Fotografo ")
+        console.log("   2 - 👨‍⚕️  Médico ")
+        console.log("   3 - 👨‍💼 Advogado ")
+        console.log("   4 - 👨‍🌾 Jardineiro ")
+        console.log("\n***********************************")
         
         opcao = input.questionInt("\nEscolha a profissao: ")
         
@@ -33,12 +34,12 @@ export class Menu {
                 sim.profissao = "JARDINEIRO"
                 break
             default:
-                console.log("Opção Invalida")
+                console.log("\nOpção Invalida")
                 console.log("Profissão Escolhida pelo Sistema")
                 sim.profissao = "LOGISTA"
                 break
         }
-        console.clear()
+        this.LimpaTela()
         
     }
 
@@ -49,7 +50,7 @@ export class Menu {
 
         do{ 
 
-            console.log("Comandos de Jogo")
+            console.log("     **  Comandos de Jogo  **  ")
             console.log("\n***********************************")
             console.log("   1 - Ver Status do Sim ")
             console.log("   2 - Comer")
@@ -57,74 +58,76 @@ export class Menu {
             console.log("   4 - Assistir TV")
             console.log("   5 - Dormir")
             console.log("   6 - Trabalhar")
-            console.log("   7 - Acesso a Loja")
+            console.log("   7 - Acessar Loja")
             console.log("   8 - Passar Tempo")
             console.log("   0 - Sair do Jogo")
             console.log("***********************************\n")
         
-            opcao = input.questionInt("Digite o comando desejado: ")
+            opcao = input.questionInt("Escolha o comando desejado: ")
             
             switch(opcao){
 
                 case 1:
+                    console.clear()
                     sim.mostraStatus();
                     this.LimpaTela()
                     break
 
                 case 2:
+                    console.clear()
                     sim.comer(sim)
-                    
                     acao = this.contadorAcao(acao, sim)
                     this.LimpaTela()
                     break
 
                 case 3:
+                    console.clear()
                     sim.tomarBanho(sim)
-
                     acao = this.contadorAcao(acao, sim)
                     this.LimpaTela()
                     break
 
                 case 4:
+                    console.clear()
                     sim.assistirTv(sim)
-                    
                     acao = this.contadorAcao(acao, sim)
                     this.LimpaTela()
                     break
                 
                 case 5:
-                    sim.dormir(sim)
-                    
+                    console.clear()
+                    sim.dormir(sim)                    
                     acao = this.contadorAcao(acao, sim)
                     this.LimpaTela()
                     break
 
                 case 6:
+                    console.clear()
                     sim.trabalhar(sim)
-                    
                     acao = this.contadorAcao(acao, sim)
                     this.LimpaTela()
                     break
                 
                 case 7:
+                    console.clear()
                     this.MenuLoja(sim)
-                    
                     acao = this.contadorAcao(acao, sim)
                     this.LimpaTela()
                     break
 
                 case 8:
+                    console.clear()
                     sim.passarTempo(sim)
                     acao = 0
                     this.LimpaTela()
                     break
 
                 case 0:
+                    console.clear()
                     sim.mostraStatus()
                     console.log("\n***********************************\n")
-                    console.log("\nObrigado por Jogar!")
                     console.log("Seu SIM - %s, sobreviveu %i dias", sim.nome, sim.diasSobrevivido)
-                    console.log("\n***********************************\n")
+                    console.log("\n***********************************")
                     teste = false
                     break
                 
@@ -139,19 +142,17 @@ export class Menu {
                 teste = sim.testaVivo(sim)
             }
 
-    
         }
 
         while(teste)
 
             if(sim.vivo == false){
+                console.clear()
                 sim.mostraStatus()
 
                 console.log("\n***********************************\n")
-                console.log("Obrigado por Jogar!")
-                console.log("Seu SIM - %s, sobreviveu %i dias", sim.nome, sim.diasSobrevivido)
-                console.log("\n***********************************\n")
-                console.log("Causa da morte : %s", sim.motivoMorte)
+                console.log(" Seu SIM - %s, sobreviveu %i dias", sim.nome, sim.diasSobrevivido)
+                console.log(colors.fg.redstrong,"Causa da morte : ", sim.motivoMorte,colors.reset,)
 
             }
     }
@@ -162,41 +163,45 @@ export class Menu {
 
         do{
 
-            console.log("Itens da Loja")
+            console.log(" Itens da Loja")
             console.log("\n***********************************")
-            console.log("   1 - R$  60.00 - Video Game        - +Lazer+ ")
-            console.log("   2 - R$ 100.00 - Restarante Chique - +Fome+")
-            console.log("   3 - R$  50.00 - Hidromassagem     - +Higiene+")
-            console.log("   4 - R$  75.00 - Ir ao Cinema      - +Lazer+Fome+")
-            console.log("   5 - R$  80.00 - Banho Premium     - +Higiene+")
+            console.log("   1 - 💵  60.00 - 😃 Video Game 😃")
+            console.log("   2 - 💵 100.00 - 🍴 Restarante Chique 🍴")
+            console.log("   3 - 💵  50.00 - 🛀 Hidromassagem  🛀")
+            console.log("   4 - 💵  75.00 - 🍴😃 Ir ao Cinema  🍴😃")
+            console.log("   5 - 💵 300.00 - 🍴🔋😃🛀 Viagem 🍴🔋😃🛀")
             console.log("   0 - Sair da Loja")
             console.log("***********************************\n")
 
-            console.log("Valor em conta: R$ %f\n", sim.dinheiro)
+            console.log("Saldo em conta: 💵 %f\n", sim.dinheiro)
         
             opcao = input.questionInt("Digite o item desejado: ")
 
             switch(opcao){
                 case 1:
                     if(sim.dinheiro >= 60.00){
-                    console.log("%s está jogando Video Game mais pontos de lazer", sim.nome)
+                    console.log("%s está jogando Video Game \n", sim.nome)
+                    console.log(colors.fg.greenstrong,"😃 +70",colors.reset)
+                    console.log(colors.fg.redstrong,"💵 -60.00",colors.reset)
+                    sim.lazer = Math.min(100,sim.lazer+70)
                     sim.dinheiro -= 60.00
-                    sim.lazer += 70
                     }
                     else{
-                        console.log("Valor em conta insufuciente..")
+                        console.log(colors.fg.redstrong,"\nSaldo insufuciente..",colors.reset)
                     }
                     this.LimpaTela()
                     break
 
                 case 2:
                     if(sim.dinheiro >= 100.00){
-                    console.log("%s está no Restaurante Chique mais pontos de fome", sim.nome)
+                    console.log("%s está no Restaurante Chique \n", sim.nome)
+                    console.log(colors.fg.greenstrong,"🍴 +70",colors.reset)
+                    console.log(colors.fg.redstrong,"💵 -100.00",colors.reset)
+                    sim.fome = Math.min(100,sim.fome+70)
                     sim.dinheiro -= 100.00
-                    sim.fome += 70
                     }
                     else{
-                        console.log("Valor em conta insufuciente..")
+                        console.log(colors.fg.redstrong,"\nSaldo insufuciente..",colors.reset)
                     }
                     
                     this.LimpaTela()
@@ -204,12 +209,14 @@ export class Menu {
 
                 case 3:
                     if(sim.dinheiro >= 50.00){
-                    console.log("%s está na Hidromassagem mais pontos de higiene", sim.nome)
+                    console.log("%s está na Hidromassagem \n", sim.nome)
+                    console.log(colors.fg.greenstrong,"🛀 +70",colors.reset)
+                    console.log(colors.fg.redstrong,"💵 -50.00",colors.reset)
+                    sim.higiene = Math.min(100,sim.higiene+70)
                     sim.dinheiro -= 50.00
-                    sim.higiene += 70
                     }
                     else{
-                        console.log("Valor em conta insufuciente..")
+                        console.log(colors.fg.redstrong,"\nSaldo insufuciente..",colors.reset)
                     }
                     
                     this.LimpaTela()
@@ -217,38 +224,48 @@ export class Menu {
 
                 case 4:
                     if(sim.dinheiro >= 75.00){
-                    console.log("%s está indo ao Cinema mais pontos de lazer e fome", sim.nome)
+                    console.log("%s está indo ao Cinema \n", sim.nome)
+                    console.log(colors.fg.greenstrong,"🍴 +50",colors.reset)
+                    console.log(colors.fg.greenstrong,"😃 +50",colors.reset)
+                    console.log(colors.fg.redstrong,"💵 -75.00",colors.reset)
+                    sim.fome = Math.min(100,sim.fome+50)
+                    sim.lazer = Math.min(100,sim.lazer+50)
                     sim.dinheiro -= 75.00
-                    sim.fome += 50
-                    sim.lazer += 50
                     }
                     else{
-                        console.log("Valor em conta insufuciente..")
+                        console.log(colors.fg.redstrong,"\nSaldo insufuciente..",colors.reset)
                     }
                     this.LimpaTela()
                     break
                 
                 case 5:
                      if(sim.dinheiro >= 80.00){
-                    console.log("%s está no Banho Premium mais pontos de higiene", sim.nome)
-                    sim.dinheiro -= 80.00
-                    sim.higiene += 80
+                    console.log("%s está em uma Viagem \n", sim.nome)
+                    console.log(colors.fg.greenstrong,"🍴 +50",colors.reset)
+                    console.log(colors.fg.greenstrong,"🔋 +50",colors.reset)
+                    console.log(colors.fg.greenstrong,"😃 +50",colors.reset)
+                    console.log(colors.fg.greenstrong,"🛀 +50",colors.reset)
+                    console.log(colors.fg.redstrong,"💵 -300.00",colors.reset)
+                    sim.fome = Math.min(100,sim.fome+50)
+                    sim.energia = Math.min(100,sim.energia+50)
+                    sim.lazer = Math.min(100,sim.lazer+50)
+                    sim.higiene = Math.min(100,sim.higiene+50)
+                    sim.dinheiro -= 300.00
                     }
                     else{
-                        console.log("Valor em conta insufuciente..")
+                        console.log(colors.fg.redstrong,"\nSaldo insufuciente..",colors.reset)
                     }
                     this.LimpaTela()
                     break
 
                 case 0:
                     teste = false
-                    console.log("Saindo da Loja")
-                    this.LimpaTela()
+                    console.log("\nSaindo da Loja")
                     break
                 
                 default:
-                    console.log("Comando Invalido")
-                    console.log("Verifique os itens no Menu")
+                    console.log("\nComando Invalido")
+                    console.log("Verifique o Codigo dos itens da Loja")
                     this.LimpaTela()
                     break
             }   
@@ -265,8 +282,9 @@ export class Menu {
 
     public contadorAcao(acao: number, sim: Sim): number {
         if(acao > 2){
+            this.LimpaTela()
             console.log("\n***********************************\n")
-            console.log("Você realizou as 3 ações diaria, o tempo ira passar.")
+            console.log("Você realizou as 3 ações diaria, o tempo irá passar.")
             sim.passarTempo(sim)
             return 0
         }else
